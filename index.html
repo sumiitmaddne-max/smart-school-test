@@ -1,2 +1,98 @@
 # smart-school-test
 Online School Test App Class 1 to 10
+
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart School Test</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #eef3ff;
+  text-align: center;
+  padding: 20px;
+}
+.container {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  max-width: 450px;
+  margin: auto;
+}
+h1 { color: #1746a2; }
+button {
+  background: #1746a2;
+  color: white;
+  border: none;
+  padding: 13px;
+  margin: 8px;
+  border-radius: 8px;
+  width: 90%;
+  font-size: 16px;
+}
+select {
+  padding: 12px;
+  width: 90%;
+  margin: 10px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>📚 Smart School Test</h1>
+<p>इयत्ता 1ली ते 10वी</p>
+
+<h3>इयत्ता निवडा</h3>
+<select id="grade">
+<option value="">इयत्ता निवडा</option>
+</select>
+
+<h3>भाषा निवडा</h3>
+<select id="language">
+<option>मराठी</option>
+<option>हिंदी</option>
+<option>English</option>
+</select>
+
+<h3>विषय निवडा</h3>
+<select id="subject">
+<option>गणित</option>
+<option>विज्ञान</option>
+<option>मराठी</option>
+<option>हिंदी</option>
+<option>English</option>
+<option>इतिहास</option>
+<option>भूगोल</option>
+</select>
+
+<button onclick="startTest()">टेस्ट सुरू करा</button>
+<p id="message"></p>
+</div>
+
+<script>
+for(let i=1;i<=10;i++){
+ let option=document.createElement("option");
+ option.value=i;
+ option.textContent=i+"वी";
+ document.getElementById("grade").appendChild(option);
+}
+
+function startTest(){
+ let grade=document.getElementById("grade").value;
+ let subject=document.getElementById("subject").value;
+ let language=document.getElementById("language").value;
+
+ if(!grade){
+  document.getElementById("message").textContent="कृपया इयत्ता निवडा!";
+  return;
+ }
+
+ document.getElementById("message").textContent=
+ "इयत्ता "+grade+"वी | "+subject+" | "+language+
+ " टेस्ट लवकरच सुरू होईल!";
+}
+</script>
+</body>
+</html>
